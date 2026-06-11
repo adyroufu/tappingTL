@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "Evaluasi kinerja agen",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "UID author" },
+        "authorEmail": { "type": "string", "description": "Email author" },
+        "agentInfo": {
+          "type": "object",
+          "properties": {
+            "namaTL": { "type": "string" },
+            "namaAgent": { "type": "string" },
+            "nik": { "type": "string" },
+            "tgl": { "type": "string" },
+            "msisdn": { "type": "string" },
+            "custId": { "type": "string" },
+            "permasalahan": { "type": "string" }
+          }
+        },
+        "score": {
+          "type": "object",
+          "properties": {
+            "finalScore": { "type": "number" },
+            "totalMaxScore": { "type": "number" },
+            "totalAchievedScore": { "type": "number" }
+          }
+        },
+        "checks": { "type": "object" },
+        "captureUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "authorEmail", "agentInfo", "score", "createdAt"]
+    }
+  },
+  "firestore": {
+    "evaluations/{evaluationId}": {
+      "schema": { "$ref": "#/entities/Evaluation" },
+      "description": "Koleksi yang menyimpan dokumen hasil evaluasi"
+    }
+  }
+}
